@@ -261,6 +261,12 @@ gloss in green / blue:
   source dropdown (Spec+Gloss / Met+Rough / PBR / glTF) and the same **G / B**
   sliders.
 
+A **Detail (R)** slider (next to the SMDI **G** / **B** sliders, active only when
+`_dtsmdi` is ticked) scales *how pronounced* the detail is. It only changes the
+**amplitude** of the detail around 0.5 — the map's average stays **0.5** (BI's
+"average 0.5, fades in the mipmaps" rule), so a higher value just makes the detail
+crisper, never brighter/darker overall. `1.00` = default.
+
 Tick **`_dtsmdi`** on the Maps tab and give it its own resolution; it's written as
 `<prefix>_dtsmdi`. In the `.rvmat` this is the map the Multimaterial shader reads
 in place of the Super shader's `_smdi`.
@@ -721,7 +727,8 @@ Latest releases; full history in `CHANGELOG.md`.
 
 **Maps** — new **`_dtsmdi` (Detail + SMDI)** export for the **Multimaterial**
 shader: `R` = a fine detail map combined from **height + baked mesh + normal**,
-with `G` / `B` built exactly like the `_smdi`. Own map row + resolution.
+with `G` / `B` built exactly like the `_smdi`. Own map row + resolution, plus a
+**Detail (R)** strength slider (amplitude around a fixed 0.5 mid-point).
 **RVMAT / UI** — live **paa / tga availability lights** behind every texture row
 (green = on disk, amber = only the other extension, red = missing, grey =
 procedural); clearer wording (*Texture ext* → **Texture paths use**, *Use textures
