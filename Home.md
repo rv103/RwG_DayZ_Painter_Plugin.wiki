@@ -310,8 +310,9 @@ The Super-shader stage layout the plugin writes:
 
 Each texture field (**NOHQ / AS / SMDI / MC**) has three icon buttons: **browse**
 (pick a file, stored mod-relative), **open** (view in TexView / default app), and
-**default** (reset to the procedural value). **Texture paths use** picks `.paa`/`.tga`,
-and **Auto-fill from export** fills NOHQ/AS/SMDI with the real exported paths.
+**default** (reset to the procedural value). **Texture paths use** picks `.paa`/`.tga`
+(default `.tga`), and **Auto-fill from export** fills NOHQ/AS/SMDI with the real
+exported paths.
 
 Behind each field is a small **availability light** that checks the disk live:
 **green** = the referenced file exists, **amber** = only the *other* extension is
@@ -723,12 +724,22 @@ transparent and only your marks show. See the `_mc` walkthrough.
 
 Latest releases; full history in `CHANGELOG.md`.
 
+### v0.4.5b — Preview (2026-08-21)
+
+**Maps** — a **Detail (R)** strength slider for `_dtsmdi` (scales the detail
+amplitude around a fixed 0.5 mid-point; wired through the CLI too), and an inline
+slider layout: `_dtsmdi` sits under `_smdi`, with the **G / B** and **Detail (R)**
+sliders on their map's own row. **RVMAT / UI** — *Texture paths use* now defaults
+to **.tga**; a tidier Export section (the *Also fill the RVMAT texture fields*
+option above the export buttons, the batch converter separated); and a refreshed
+**?** help with **GitHub** links and a **Check for updates** version check
+(compares against the latest release, pre-releases included).
+
 ### v0.4.3 — Preview (2026-08-20)
 
 **Maps** — new **`_dtsmdi` (Detail + SMDI)** export for the **Multimaterial**
 shader: `R` = a fine detail map combined from **height + baked mesh + normal**,
-with `G` / `B` built exactly like the `_smdi`. Own map row + resolution, plus a
-**Detail (R)** strength slider (amplitude around a fixed 0.5 mid-point).
+with `G` / `B` built exactly like the `_smdi`. Own map row + resolution.
 **RVMAT / UI** — live **paa / tga availability lights** behind every texture row
 (green = on disk, amber = only the other extension, red = missing, grey =
 procedural); clearer wording (*Texture ext* → **Texture paths use**, *Use textures
